@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Séra Luxury Hair — Perruques Human Hair, Salon 3D &amp; Espace Privé</title>
+  <meta name="description" content="L'art du cheveu, taillé comme un diamant. Boutique 3D de perruques Human Hair & Blend Hair, prise de rendez-vous, paiement, livraison et espace gérante avec scanner code-barres." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Barcode rendering & live phone camera scanner -->
+  <script defer src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+  <script defer src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+</head>
+<body>
+  <!-- =========================================================
+       CINEMATIC SILK & SPARKLE INTRO PRELOADER
+       Large harmonious moving serif letters
+  ========================================================== -->
+  <div id="preloader" class="preloader" aria-label="Introduction Séra Luxury Hair">
+    <canvas id="silk-canvas" class="silk-canvas" aria-hidden="true"></canvas>
+    <div class="preloader-content">
+      <p class="preloader-kicker">MAISON DE HAUTE COIFFURE</p>
+      <div class="hero-brand-reveal" aria-label="SÉRA">
+        <span class="reveal-letter" style="--i:0">S</span>
+        <span class="reveal-letter" style="--i:1">É</span>
+        <span class="reveal-letter" style="--i:2">R</span>
+        <span class="reveal-letter" style="--i:3">A</span>
+      </div>
+      <div class="preloader-line" aria-hidden="true"></div>
+      <p class="preloader-subtitle">LUXURY HAIR · PARIS &amp; LIBREVILLE</p>
+    </div>
+    <button id="skip-preloader" class="skip-btn" type="button">PASSER</button>
+  </div>
+
+  <!-- Subtle ambient sparkling rose-gold stardust overlay -->
+  <canvas id="sparkle-canvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC HEADER
+  ========================================================== -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <button id="menu-toggle" class="icon-btn" type="button" aria-label="Ouvrir le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="17" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+
+      <a href="#hero" class="brand-logo" aria-label="Séra Luxury Hair Accueil">
+        <span class="brand-name">SÉRA</span>
+        <span class="brand-sub">LUXURY HAIR</span>
+      </a>
+
+      <div class="header-right-actions">
+        <button id="admin-toggle" class="admin-pill-btn" type="button" title="Espace Gérante & Scanner">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+          <span class="admin-pill-label">Gérante</span>
+        </button>
+
+        <button id="cart-toggle" class="icon-btn cart-btn" type="button" aria-label="Ouvrir le panier">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7h12l1 13H5L6 7z" />
+            <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+          </svg>
+          <span id="cart-badge" class="cart-badge" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-out Navigation Drawer -->
+  <div id="nav-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="nav-drawer" class="nav-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div class="brand-logo small">
+        <span class="brand-name">SÉRA</span>
+        <span class="brand-sub">LUXURY HAIR</span>
+      </div>
+      <button id="nav-close" class="icon-btn" type="button" aria-label="Fermer le menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#hero" class="drawer-link">Accueil</a>
+      <a href="#salon" class="drawer-link">Le Salon 3D <span class="nav-pill">360°</span></a>
+      <a href="#boutique" class="drawer-link">La Boutique</a>
+      <a href="#rendez-vous" class="drawer-link">Rendez-vous <span class="nav-pill">VIP</span></a>
+      <a href="#magazine" class="drawer-link">Le Magazine</a>
+      <button id="drawer-admin-btn" class="drawer-link drawer-link-btn" type="button">
+        Espace Gérante &amp; Scanner <span class="nav-pill">ADMIN</span>
+      </button>
+    </nav>
+    <div class="drawer-footer">
+      <p class="drawer-caption">Paiement &amp; Livraison Express</p>
+      <p class="drawer-sub">Mobile Money, Carte Bancaire, Retrait Showroom ou livraison dans votre écrin rose signature.</p>
+    </div>
+  </aside>
+
+  <main>
+    <!-- =========================================================
+         EDITORIAL HERO SECTION
+    ========================================================== -->
+    <section id="hero" class="hero-section">
+      <div class="hero-ambient-glow" aria-hidden="true"></div>
+      <div class="hero-container">
+        <div class="hero-arch-wrapper" data-tilt-hero>
+          <div class="hero-arch-shadow" aria-hidden="true"></div>
+          <div class="hero-arch-frame">
+            <img src="https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=85" alt="Collection Séra Luxury Hair — Perruque Human Hair d'exception" class="hero-arch-img" />
+            <div class="hero-arch-sheen" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow">PERRUQUES HUMAN HAIR &amp; BLEND HAIR</p>
+          <h1 class="hero-title">
+            L'art du cheveu,<br />
+            <em>taillé comme un diamant.</em>
+          </h1>
+          <p class="hero-subtitle">
+            Des pièces choisies une à une par la Maison Séra, présentées comme des bijoux, livrées dans leur écrin rose ou posées en salon sur rendez-vous.
+          </p>
+
+          <div class="event-pill" role="status" aria-live="polite">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span class="event-label">VENTE PRIVÉE D'EXCEPTION · 23 &amp; 24 DÉCEMBRE</span>
+            <span class="event-divider" aria-hidden="true">|</span>
+            <span id="countdown" class="event-timer">1j 07:27:24</span>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#boutique" class="btn btn-primary">VOIR LA BOUTIQUE</a>
+            <a href="#rendez-vous" class="btn btn-rose-soft">PRENDRE RENDEZ-VOUS</a>
+            <a href="#magazine" class="btn btn-outline">FEUILLETER LE CATALOGUE</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Editorial Marquee -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+          <span>Human Hair</span><i>✦</i>
+          <span>Blend Hair</span><i>✦</i>
+          <span>Pose Lace HD</span><i>✦</i>
+          <span>Body Wave</span><i>✦</i>
+          <span>Deep Wave</span><i>✦</i>
+          <span>Livraison Écrin Rose</span><i>✦</i>
+          <span>Bob Soyeux</span><i>✦</i>
+          <span>Essayage Privé</span><i>✦</i>
+          <span>Human Hair</span><i>✦</i>
+          <span>Blend Hair</span><i>✦</i>
+          <span>Pose Lace HD</span><i>✦</i>
+          <span>Body Wave</span><i>✦</i>
+          <span>Deep Wave</span><i>✦</i>
+          <span>Livraison Écrin Rose</span><i>✦</i>
+          <span>Bob Soyeux</span><i>✦</i>
+          <span>Essayage Privé</span><i>✦</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LE SALON 3D — INTERACTIVE 3D RING CAROUSEL
+    ========================================================== -->
+    <section id="salon" class="salon-section">
+      <div class="salon-studio-light" aria-hidden="true"></div>
+      <div class="section-header center">
+        <p class="eyebrow">LE SALON SÉRA</p>
+        <h2 class="section-title">Toutes nos pièces, <em>réunies.</em></h2>
+        <p class="section-subtitle">
+          Faites tourner le salon en 3D et touchez la pièce qui vous plaît pour l'admirer de près.
+        </p>
+      </div>
+
+      <div id="salon-stage" class="salon-stage" aria-label="Carrousel 3D interactif des perruques">
+        <div class="salon-floor-glow" aria-hidden="true"></div>
+        <div id="salon-ring" class="salon-ring"></div>
+      </div>
+
+      <div class="salon-controls">
+        <button id="salon-prev" class="salon-arrow" type="button" aria-label="Perruque précédente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <div class="salon-hint-pill">
+          <span class="hint-dot"></span>
+          <span>FAITES GLISSER · DÉFILEZ</span>
+        </div>
+        <button id="salon-next" class="salon-arrow" type="button" aria-label="Perruque suivante">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="salon-active-bar" class="salon-active-bar">
+        <span id="salon-active-cat" class="salon-active-cat">HUMAN HAIR</span>
+        <span class="salon-active-sep">·</span>
+        <span id="salon-active-name" class="salon-active-name">Perruque Ondulée Ombré Cuivré</span>
+        <span class="salon-active-sep">·</span>
+        <span id="salon-active-price" class="salon-active-price">95 000 FCFA</span>
+        <button id="salon-active-open" class="salon-active-cta" type="button">Découvrir</button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LA BOUTIQUE — ARCHED 3D TILT PRODUCT GRID
+    ========================================================== -->
+    <section id="boutique" class="boutique-section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">LA BOUTIQUE</p>
+          <h2 class="section-title">Nos collections. <em>Une signature.</em></h2>
+          <p class="section-subtitle">
+            Choisissez votre gamme, puis filtrez par texture, longueur, couleur ou vente privée.
+          </p>
+        </div>
+
+        <div class="boutique-toolbar">
+          <div id="filter-pills" class="filter-pills" role="tablist" aria-label="Filtrer les perruques">
+            <button class="filter-pill active" data-filter="all" type="button">Toutes</button>
+            <button class="filter-pill" data-filter="Human Hair" type="button">Human Hair</button>
+            <button class="filter-pill" data-filter="Blend Hair" type="button">Blend Hair</button>
+            <button class="filter-pill" data-filter="Body Wave" type="button">Body Wave</button>
+            <button class="filter-pill" data-filter="Deep Wave" type="button">Deep Wave</button>
+            <button class="filter-pill" data-filter="Bob" type="button">Bob</button>
+            <button class="filter-pill" data-filter="Straight" type="button">Straight</button>
+            <button class="filter-pill" data-filter="vente-privee" type="button">Vente Privée</button>
+          </div>
+
+          <div class="search-box">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="20" y1="20" x2="16.2" y2="16.2" />
+            </svg>
+            <input id="search-input" type="search" placeholder="Rechercher une couleur, texture..." aria-label="Rechercher une perruque" />
+          </div>
+        </div>
+
+        <div id="product-grid" class="product-grid"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PRISE DE RENDEZ-VOUS SALON VIP
+    ========================================================== -->
+    <section id="rendez-vous" class="booking-section">
+      <div class="container">
+        <div class="booking-layout">
+          <div class="booking-intro">
+            <p class="eyebrow">LE SALON PRIVÉ</p>
+            <h2 class="section-title">Réservez votre <em>instant beauté.</em></h2>
+            <p class="section-subtitle">
+              Pose de Lace HD invisible, essayage privé au showroom ou soin revitalisant de votre perruque. Choisissez votre prestation et votre créneau en quelques secondes.
+            </p>
+
+            <div class="booking-perks">
+              <div class="perk-row">
+                <span class="perk-icon">✦</span>
+                <div>
+                  <strong>Accueil Champagne &amp; Conseil</strong>
+                  <p>Diagnostic morphologique et choix de teinte personnalisé.</p>
+                </div>
+              </div>
+              <div class="perk-row">
+                <span class="perk-icon">✦</span>
+                <div>
+                  <strong>Confirmation instantanée</strong>
+                  <p>Votre rendez-vous apparaît directement dans l'agenda de la gérante.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="booking-form" class="booking-card">
+            <div class="form-group">
+              <label class="form-label">1. Choisissez votre prestation</label>
+              <div id="service-options" class="service-grid">
+                <button type="button" class="service-tile active" data-service="Pose Lace HD & Coiffage VIP" data-price="25000">
+                  <span class="service-name">Pose Lace HD &amp; Coiffage VIP</span>
+                  <span class="service-price">25 000 FCFA · 1h30</span>
+                </button>
+                <button type="button" class="service-tile" data-service="Essayage Privé Showroom" data-price="0">
+                  <span class="service-name">Essayage Privé Showroom</span>
+                  <span class="service-price">Offert · 45 min</span>
+                </button>
+                <button type="button" class="service-tile" data-service="Soin & Revitalisation Perruque" data-price="15000">
+                  <span class="service-name">Soin &amp; Revitalisation</span>
+                  <span class="service-price">15 000 FCFA · 1h</span>
+                </button>
+                <button type="button" class="service-tile" data-service="Prise de Mesures Sur-Mesure" data-price="10000">
+                  <span class="service-name">Mesures Sur-Mesure</span>
+                  <span class="service-price">10 000 FCFA · 30 min</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="booking-date">2. Date souhaitée</label>
+                <input id="booking-date" type="date" class="luxury-input" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">3. Créneau horaire</label>
+                <div id="time-slots" class="time-slots">
+                  <button type="button" class="slot-pill active" data-time="10:00">10:00</button>
+                  <button type="button" class="slot-pill" data-time="11:30">11:30</button>
+                  <button type="button" class="slot-pill" data-time="14:00">14:00</button>
+                  <button type="button" class="slot-pill" data-time="15:30">15:30</button>
+                  <button type="button" class="slot-pill" data-time="17:00">17:00</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label class="form-label" for="booking-name">Nom complet</label>
+                <input id="booking-name" type="text" class="luxury-input" placeholder="Ex : Marie-Claire Obiang" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="booking-phone">Téléphone / WhatsApp</label>
+                <input id="booking-phone" type="tel" class="luxury-input" placeholder="+241 07 00 00 00" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="booking-notes">Note ou modèle souhaité (optionnel)</label>
+              <input id="booking-notes" type="text" class="luxury-input" placeholder="Ex : Je souhaite essayer le Carré Miel 12 pouces" />
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">CONFIRMER MON RENDEZ-VOUS</button>
+            <div id="booking-confirmation" class="booking-confirmation" hidden></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LE MAGAZINE SÉRA — 3D FLIPBOOK CATALOGUE
+    ========================================================== -->
+    <section id="magazine" class="magazine-section">
+      <div class="section-header center">
+        <p class="eyebrow">LE CATALOGUE</p>
+        <h2 class="section-title">Le magazine <em>Séra</em></h2>
+        <p class="section-subtitle">
+          Tournez les pages comme un vrai magazine : cliquez sur une page ou utilisez les flèches. Touchez une pièce pour l'ouvrir.
+        </p>
+      </div>
+
+      <div class="magazine-stage">
+        <div id="flipbook" class="flipbook"></div>
+      </div>
+
+      <div class="magazine-controls">
+        <button id="mag-prev" class="mag-arrow" type="button" aria-label="Page précédente">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <span id="mag-counter" class="mag-counter">1 / 6</span>
+        <button id="mag-next" class="mag-arrow" type="button" aria-label="Page suivante">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         LA MAISON SÉRA — LIVRAISONS & PAIEMENTS
+    ========================================================== -->
+    <section id="maison" class="maison-section">
+      <div class="container">
+        <div class="maison-grid">
+          <div class="maison-card">
+            <span class="maison-num">01</span>
+            <h3>Lace HD &amp; Code d'Authenticité</h3>
+            <p>Chaque perruque possède son étiquette code-barres unique pour garantir sa traçabilité, son entretien et son suivi en boutique.</p>
+          </div>
+          <div class="maison-card">
+            <span class="maison-num">02</span>
+            <h3>Paiements Flexibles</h3>
+            <p>Réglez en toute sérénité par Mobile Money (Airtel Money, Moov, Wave, Orange), Carte Bancaire ou à la livraison.</p>
+          </div>
+          <div class="maison-card">
+            <span class="maison-num">03</span>
+            <h3>Livraison Écrin Rose</h3>
+            <p>Coursier express en 2h dans votre ville, retrait privé au showroom ou expédition internationale DHL suivie.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand-logo">
+        <span class="brand-name">SÉRA</span>
+        <span class="brand-sub">LUXURY HAIR</span>
+      </div>
+      <p class="footer-tagline">L'art du cheveu, taillé comme un diamant.</p>
+      <div class="footer-links">
+        <a href="#salon">Le Salon 3D</a>
+        <a href="#boutique">La Boutique</a>
+        <a href="#rendez-vous">Rendez-vous</a>
+        <a href="#magazine">Le Magazine</a>
+        <button id="footer-admin-btn" class="footer-link-btn" type="button">Espace Gérante</button>
+      </div>
+      <p class="footer-copy">© 2026 Maison Séra Luxury Hair · Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       PRODUCT QUICK-VIEW MODAL
+  ========================================================== -->
+  <div id="product-modal" class="modal-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Fermer la fiche produit">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <div class="modal-visual">
+        <div class="modal-arch-wrap">
+          <img id="modal-img" src="" alt="" class="modal-arch-img" />
+          <span id="modal-badge" class="card-badge" hidden>VENTE PRIVÉE</span>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <p id="modal-cat" class="eyebrow">HUMAN HAIR</p>
+        <h3 id="modal-title" class="modal-title">Perruque</h3>
+        <p id="modal-sku" class="modal-sku">Réf. SERA-CW-001</p>
+        <div class="modal-price-row">
+          <span id="modal-price" class="modal-price">110 000 FCFA</span>
+          <span id="modal-sale-note" class="modal-sale-note"></span>
+        </div>
+        <p id="modal-desc" class="modal-desc"></p>
+
+        <div class="modal-specs">
+          <div class="spec-item">
+            <span class="spec-label">Texture</span>
+            <span id="modal-texture" class="spec-val">Body Wave</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Densité</span>
+            <span id="modal-density" class="spec-val">200%</span>
+          </div>
+          <div class="spec-item">
+            <span class="spec-label">Lace</span>
+            <span id="modal-lace" class="spec-val">13×4 HD</span>
+          </div>
+        </div>
+
+        <div class="length-selector">
+          <span class="spec-label">Longueur choisie</span>
+          <div id="length-options" class="length-pills"></div>
+        </div>
+
+        <button id="modal-add-btn" class="btn btn-primary full-width" type="button">
+          AJOUTER À MON ÉCRIN
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SLIDE-OVER SHOPPING CART DRAWER
+  ========================================================== -->
+  <div id="cart-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <p class="eyebrow small">MON ÉCRIN</p>
+        <h3 class="drawer-title">Votre sélection</h3>
+      </div>
+      <button id="cart-close" class="icon-btn" type="button" aria-label="Fermer le panier">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="cart-footer">
+      <div class="cart-summary-row">
+        <span>Sous-total</span>
+        <strong id="cart-subtotal">0 FCFA</strong>
+      </div>
+      <div class="cart-summary-row muted">
+        <span>Écrin rose signature</span>
+        <span>Offert</span>
+      </div>
+      <button id="open-checkout-btn" class="btn btn-primary full-width" type="button">
+        PASSER AU PAIEMENT &amp; LIVRAISON
+      </button>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       CHECKOUT MODAL — PAIEMENTS & LIVRAISONS
+  ========================================================== -->
+  <div id="checkout-modal" class="modal-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card checkout-modal-card">
+      <button id="checkout-close" class="modal-close" type="button" aria-label="Fermer le paiement">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <line x1="6" y1="6" x2="18" y2="18" />
+          <line x1="18" y1="6" x2="6" y2="18" />
+        </svg>
+      </button>
+
+      <form id="checkout-form" class="checkout-form">
+        <p class="eyebrow small">FINALISATION DE COMMANDE</p>
+        <h3 class="modal-title" style="margin-bottom:18px;">Livraison &amp; Paiement</h3>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="co-name">Nom &amp; Prénom</label>
+            <input id="co-name" type="text" class="luxury-input" placeholder="Ex : Sarah Mounguengui" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="co-phone">Téléphone / WhatsApp</label>
+            <input id="co-phone" type="tel" class="luxury-input" placeholder="+241 07 00 00 00" required />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Mode de livraison</label>
+          <div id="delivery-options" class="option-cards-3">
+            <button type="button" class="option-card active" data-delivery="Retrait en Boutique" data-fee="0">
+              <strong>Retrait Boutique</strong>
+              <span>Offert · Prêt en 1h</span>
+            </button>
+            <button type="button" class="option-card" data-delivery="Livraison Express Coursier" data-fee="3000">
+              <strong>Coursier Express</strong>
+              <span>3 000 FCFA · Sous 2h</span>
+            </button>
+            <button type="button" class="option-card" data-delivery="Expédition DHL Internationale" data-fee="15000">
+              <strong>DHL International</strong>
+              <span>15 000 FCFA · 3-5 jours</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="co-address">Adresse / Quartier &amp; Ville</label>
+          <input id="co-address" type="text" class="luxury-input" placeholder="Ex : Libreville, Louis — Immeuble Rose" required />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Moyen de paiement sécurisé</label>
+          <div id="payment-options" class="option-cards-3">
+            <button type="button" class="option-card active" data-payment="Airtel Money / Moov / Wave">
+              <strong>Mobile Money</strong>
+              <span>Airtel · Moov · Wave</span>
+            </button>
+            <button type="button" class="option-card" data-payment="Carte Bancaire (Visa/MC)">
+              <strong>Carte Bancaire</strong>
+              <span>Visa · Mastercard</span>
+            </button>
+            <button type="button" class="option-card" data-payment="Paiement à la livraison">
+              <strong>À la livraison</strong>
+              <span>Espèces / Mobile Money</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="checkout-totals">
+          <div class="cart-summary-row muted">
+            <span>Articles</span>
+            <span id="co-items-total">0 FCFA</span>
+          </div>
+          <div class="cart-summary-row muted">
+            <span>Frais de livraison</span>
+            <span id="co-delivery-fee">Offert</span>
+          </div>
+          <div class="cart-summary-row total-grand">
+            <span>Total à régler</span>
+            <strong id="co-grand-total">0 FCFA</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary full-width">CONFIRMER ET PAYER</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ESPACE ADMINISTRATEUR GÉRANTE + MODE SCANNER TÉLÉPHONE
+  ========================================================== -->
+  <div id="admin-modal" class="modal-overlay admin-overlay" hidden aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="admin-shell">
+      <div class="admin-topbar">
+        <div>
+          <p class="eyebrow small" style="color:#f4a8c5;margin-bottom:2px;">ESPACE PRIVÉ GÉRANTE</p>
+          <h3 class="admin-heading">Maison Séra — Tableau de Bord</h3>
+        </div>
+        <button id="admin-close" class="icon-btn admin-close-btn" type="button" aria-label="Fermer l'espace gérante">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- PIN Gate -->
+      <div id="admin-login" class="admin-login-box">
+        <div class="admin-lock-badge">✦</div>
+        <h4>Accès Gérante Séra</h4>
+        <p>Entrez votre code confidentiel pour consulter les ventes, les rendez-vous et lancer le scanner code-barres.</p>
+        <form id="admin-pin-form" class="pin-form">
+          <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="Code PIN" class="luxury-input pin-input" value="2026" required />
+          <button type="submit" class="btn btn-primary">ENTRER</button>
+        </form>
+        <p class="pin-hint">Code démo pré-rempli : <strong>2026</strong></p>
+      </div>
+
+      <!-- Authenticated Dashboard -->
+      <div id="admin-dashboard" class="admin-dashboard" hidden>
+        <!-- KPI Row -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label">Chiffre d'affaires</span>
+            <strong id="kpi-revenue" class="kpi-value">0 FCFA</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Perruques vendues</span>
+            <strong id="kpi-sold" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Rendez-vous</span>
+            <strong id="kpi-rdv" class="kpi-value">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label">Pièces en stock</span>
+            <strong id="kpi-stock" class="kpi-value">0</strong>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="admin-tabs" role="tablist">
+          <button class="admin-tab active" data-admin-tab="scanner" type="button">📷 Mode Scanner</button>
+          <button class="admin-tab" data-admin-tab="sales" type="button">💎 Ventes &amp; Livraisons</button>
+          <button class="admin-tab" data-admin-tab="stock" type="button">🏷️ Stock &amp; Codes-barres</button>
+          <button class="admin-tab" data-admin-tab="appointments" type="button">📅 Rendez-vous</button>
+        </div>
+
+        <!-- TAB 1: MOBILE BARCODE SCANNER -->
+        <div id="tab-scanner" class="admin-tab-panel active">
+          <div class="scanner-grid">
+            <div class="scanner-camera-box">
+              <div class="scanner-head">
+                <h4>Scanner avec le téléphone</h4>
+                <p>Scannez le code-barres d'une perruque pour la qualifier comme vendue ou consulter à qui et à quel prix elle a été vendue.</p>
+              </div>
+
+              <div id="qr-reader" class="qr-reader-viewport">
+                <div class="scanner-placeholder">
+                  <span class="scanner-frame-icon">▦</span>
+                  <p>Caméra prête pour code-barres &amp; QR</p>
+                </div>
+              </div>
+
+              <div class="scanner-camera-actions">
+                <button id="start-camera-btn" class="btn btn-primary" type="button">ACTIVER LA CAMÉRA</button>
+                <button id="stop-camera-btn" class="btn btn-outline" type="button" hidden>ARRÊTER LA CAMÉRA</button>
+              </div>
+
+              <div class="manual-scan-box">
+                <label class="form-label" for="manual-sku-input">Ou saisir / tester un code-barres :</label>
+                <div class="manual-scan-row">
+                  <input id="manual-sku-input" type="text" class="luxury-input" placeholder="Ex : SERA-CW-001 ou SERA-PW-007" />
+                  <button id="manual-scan-btn" class="btn btn-rose-soft" type="button">SCANNER</button>
+                </div>
+                <div id="quick-sku-chips" class="quick-sku-chips"></div>
+              </div>
+            </div>
+
+            <div id="scan-result-panel" class="scan-result-panel">
+              <div class="scan-empty-state">
+                <span class="scan-sparkle">✦</span>
+                <h4>En attente d'un scan</h4>
+                <p>Scannez une étiquette code-barres (ou cliquez sur un code de test à gauche) pour afficher immédiatement le modèle, son historique de vente ou l'enregistrer comme vendue.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SALES & DELIVERIES -->
+        <div id="tab-sales" class="admin-tab-panel">
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Réf. &amp; Date</th>
+                  <th>Modèle &amp; Code-barres</th>
+                  <th>Acheteuse</th>
+                  <th>Prix</th>
+                  <th>Paiement</th>
+                  <th>Livraison</th>
+                  <th>Statut</th>
+                </tr>
+              </thead>
+              <tbody id="admin-sales-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 3: STOCK & PRINTABLE BARCODES -->
+        <div id="tab-stock" class="admin-tab-panel">
+          <div id="admin-stock-grid" class="stock-barcode-grid"></div>
+        </div>
+
+        <!-- TAB 4: APPOINTMENTS -->
+        <div id="tab-appointments" class="admin-tab-panel">
+          <div id="admin-rdv-list" class="admin-rdv-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
